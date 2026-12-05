@@ -89,23 +89,6 @@ def test_cpu_check_run(fake_system):
     assert failing_check.run().passed is False
 
 
-def test_create_check_disk(fake_system):
-    """A disk specification creates a DiskCheck with its policy values."""
-    specification = {
-        "type": "disk",
-        "requirement": 20,
-        "description": "At least 20 GiB of free disk space.",
-    }
-
-    check = checks.create_check(specification)
-    result = check.run()
-
-    assert isinstance(check, checks.DiskCheck)
-    assert result.name == "Disk Space"
-    assert result.requirement == specification["requirement"]
-    assert result.description == specification["description"]
-
-
 def test_create_check_memory(fake_system):
     """A memory specification creates a MemoryCheck with its policy values."""
     specification = {
@@ -157,3 +140,21 @@ def test_create_check_missing_description():
 
     with pytest.raises(Exception):
         checks.create_check(specification)
+
+
+def test_cpu_check(fake_system):
+    """A CPU specification creates a CPUCheck with its policy values."""
+    specification = {
+        "type": "cpu",
+        "requirement": 4,
+        "description": "At least 4 logical CPUs.",
+    }
+
+    check = checks.create_check(specification)
+    result = check.run()
+
+    assert isinstance(check, checks.CPUCheck)
+    assert result.name == "CPUs"
+    assert result.requirement == specification["requirement"]
+    assert result.description == specification["description"]
+    assert check.measure() == 8

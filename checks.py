@@ -21,10 +21,10 @@ class SystemCheck(ABC):
         measured = self.measure()
         passed = measured >= self.requirement
         return CheckResult(
-            name=self.name,
-            description=self.description,
+            name = self.name,
+            description = self.description,
             measured = measured,
-            requirement=self.requirement,
+            requirement = self.requirement,
             passed = passed
         )
 
