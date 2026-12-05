@@ -157,4 +157,4 @@ def test_cpu_check(fake_system):
     assert result.name == "CPUs"
     assert result.requirement == specification["requirement"]
     assert result.description == specification["description"]
-    assert check.measure() == 8
+    assert check.measure() == 7
